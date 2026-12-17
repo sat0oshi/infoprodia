@@ -25,7 +25,7 @@ https://infoprodia.com/mcp
 | | |
 |---|---|
 | **268 step-by-step methods** | AI video (Seedance 2, Kling, Veo 3, Higgsfield), ads, UGC, real estate films, music videos, 3D websites, landing pages, iOS and Android apps, games, Claude skills, custom GPTs, business |
-| **19 Claude skills** | Short factory (one sentence to a finished 9:16 MP4), motion design in 12 styles, video editing, website recreation, hooks, captions, carousels, thumbnails… |
+| **20+ Claude skills** | Short factory (one sentence to a finished 9:16 MP4), ui-motion (app and product films with sound), motion design in 12 styles, video editing, website recreation, hooks, captions, carousels, thumbnails… |
 | **209 prompt codes** | Lighting, camera, style and format codes for image and video prompts |
 | **Tested prompt library** | Hundreds of image and video prompts that already work, searchable by your AI |
 | **6 website templates** | Complete, animated sites your AI adapts to your brand |
@@ -84,6 +84,7 @@ Full guide with screenshots: [infoprodia.com/welcome](https://infoprodia.com/wel
 
 | Tool | What it does |
 |---|---|
+| `my_plan` | What your plan (free or full) lets you create, with examples |
 | `start_project` | Start any creation from a vague idea: best method, prompt structures, skills, templates, tested prompts |
 | `search_methods` / `list_methods` / `get_method` | Find and open a method |
 | `prompt_codes` | Image and text prompt codes |
@@ -96,6 +97,7 @@ Full guide with screenshots: [infoprodia.com/welcome](https://infoprodia.com/wel
 
 - **€29 / month**, cancel anytime
 - **€99 lifetime access**, limited offer
+- **Free plan**: sign in with your email and use the ui-motion-lite skill (motion design for app and product videos, 2 styles with sound effects)
 
 Get access at **[infoprodia.com](https://infoprodia.com)**. Sign-in is by email (OAuth 2.1, revocable, works on several devices).
 
