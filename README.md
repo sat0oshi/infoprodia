@@ -101,7 +101,7 @@ Full guide with screenshots: [infoprodia.com/welcome](https://infoprodia.com/wel
 
 - **€29 / month**, cancel anytime
 - **€99 lifetime access**, limited offer
-- **Free plan**: sign in with your email and use the ui-motion-lite skill (motion design for app and product videos, 2 styles with sound effects)
+- **Free plan**: sign in with your email, unlock 3 premium methods of your choice (they stay unlocked) and use the ui-motion-lite skill (motion design for app and product videos, 2 styles with sound effects). No card.
 
 Get access at **[infoprodia.com](https://infoprodia.com)**. Sign-in is by email (OAuth 2.1, revocable, works on several devices).
 
