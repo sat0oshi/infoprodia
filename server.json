@@ -1,6 +1,6 @@
 {
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
-  "name": "com.infoprodia/infoprodia",
+  "name": "io.github.sat0oshi/infoprodia",
   "title": "Infoprodia",
   "description": "Pro AI creation methods: AI video, ads, 3D sites, motion design, apps. Plug and play in any MCP app.",
   "version": "1.1.0",

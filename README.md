@@ -1,4 +1,4 @@
-<!-- mcp-name: com.infoprodia/infoprodia -->
+<!-- mcp-name: io.github.sat0oshi/infoprodia -->
 <p align="center">
   <a href="https://infoprodia.com"><img src="assets/banner.png" alt="Infoprodia: plug pro AI creation methods into any AI app" width="100%"></a>
 </p>
