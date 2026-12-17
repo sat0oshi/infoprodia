@@ -23,6 +23,6 @@ Rendering uses an HTML-to-video tool such as HyperFrames or Remotion (see `SKILL
 
 ## Want the full skill?
 
-The full `ui-motion` (5 looks: night, pop, editorial, swiss, glass, plus the drawn phone, transformation effects, illustrated scenes and brand-film recreation) and 20 other Claude skills come with [Infoprodia](https://infoprodia.com), a remote MCP connector that plugs 170+ tested AI creation methods into Claude, ChatGPT and any MCP app. The free plan includes this skill and 3 premium methods of your choice.
+The full `ui-motion` (5 looks: night, pop, editorial, swiss, glass, plus the drawn phone, transformation effects, illustrated scenes and brand-film recreation) and 20 other Claude skills come with [Infoprodia](https://infoprodia.com), a remote MCP connector that plugs 250+ tested AI creation methods into Claude, ChatGPT and any MCP app. The free plan includes this skill and 3 premium methods of your choice.
 
 © Karim Chisu. Free to use for your own projects, personal or commercial. Fonts are under the SIL Open Font License (see `kit/fonts/`).

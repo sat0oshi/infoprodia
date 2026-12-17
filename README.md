@@ -24,7 +24,7 @@ https://infoprodia.com/mcp
 
 | | |
 |---|---|
-| **170+ step-by-step methods** | AI video (Seedance 2, Kling, Veo 3, Higgsfield), ads, UGC, real estate films, music videos, 3D websites, landing pages, iOS and Android apps, games, Claude skills, custom GPTs, business |
+| **268 step-by-step methods** | AI video (Seedance 2, Kling, Veo 3, Higgsfield), ads, UGC, real estate films, music videos, 3D websites, landing pages, iOS and Android apps, games, Claude skills, custom GPTs, business |
 | **20+ Claude skills** | Short factory (one sentence to a finished 9:16 MP4), ui-motion (app and product films with sound), motion design in 12 styles, video editing, website recreation, hooks, captions, carousels, thumbnails… |
 | **209 prompt codes** | Lighting, camera, style and format codes for image and video prompts |
 | **Tested prompt library** | Hundreds of image and video prompts that already work, searchable by your AI |
