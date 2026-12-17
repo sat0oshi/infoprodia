@@ -1,0 +1,299 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1920, height=1080" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js"></script>
+    <link rel="stylesheet" href="assets/kit/kit.css" />
+    <link rel="stylesheet" href="assets/kit/looks/night.css" />
+    <script src="assets/kit/icons.js"></script>
+    <script src="assets/kit/motion.js"></script>
+    <style>
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: 1920px; height: 1080px; overflow: hidden; background: var(--k-night); }
+      #root { position: relative; width: 100%; height: 100%; overflow: hidden; }
+
+      /* Hook: the claim on the ground, readable on frame 0 */
+      #hook { position: absolute; inset: 0; z-index: 3; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 36px; transform-origin: 960px 540px; }
+      #hook .k-title { font-size: 214px; text-align: center; }
+      #hook .k-title .w { display: inline-block; }
+      #hook .k-title .k-caret { font-size: .5em; margin-left: .1em; vertical-align: -.02em; }
+      #tag { font-size: 34px; letter-spacing: .1em; }
+      #tag b { color: var(--k-accent); font-weight: 600; }
+
+      /* Camera: the only element that scales. Sizes are the 1920 table of references/hyperframes.md, in the mono face */
+      #cam { position: absolute; inset: 0; transform-origin: 960px 540px; opacity: 0; }
+      .k-win { left: 120px; top: 70px; width: 2040px; height: 1200px; }
+      .k-bar { height: 96px; padding: 0 36px; gap: 20px; }
+      .k-bar i { width: 24px; height: 24px; }
+      .k-bar em { font-size: 30px; left: 1100px; transform: translateY(-50%); }   /* over the log pane, out of the terminal close-ups */
+      .abs { position: absolute; }
+      .mono { font-family: var(--k-mono); }
+
+      /* Terminal pane (window-local x 0-1060) */
+      #hist { left: 72px; top: 124px; font-family: var(--k-mono); font-size: 30px; line-height: 48px; color: var(--k-muted); }
+      #cmd { left: 72px; top: 252px; height: 72px; display: flex; align-items: center; font-family: var(--k-mono); font-size: 48px; font-weight: 500; letter-spacing: -.02em; white-space: nowrap; }
+      #cmd .pr { color: var(--k-accent); margin-right: 22px; }
+      #key { margin-left: 56px; font-size: 30px; }
+      #steps { left: 72px; top: 388px; width: 916px; height: 336px; }
+      .st { position: absolute; left: 0; width: 916px; height: 92px; display: flex; align-items: center; gap: 24px; font-family: var(--k-mono); font-size: 42px; font-weight: 500; letter-spacing: -.02em; }
+      .st .ic { position: relative; width: 36px; height: 36px; flex: none; }
+      .st .ic svg { position: absolute; inset: 0; width: 100%; height: 100%; fill: none; stroke: var(--k-accent); stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+      .st .ic .trk { stroke: var(--k-ghost); }
+      .st .v { margin-left: auto; font-size: 38px; font-weight: 400; color: var(--k-muted); }
+      .st .pb { position: absolute; left: 60px; right: 0; bottom: 0; height: 3px; background: var(--k-ghost); border-radius: 2px; }
+      .st .pb i { position: absolute; inset: 0; background: var(--k-accent); border-radius: 2px; transform-origin: 0 50%; }
+      #urlrow { left: 72px; top: 760px; width: 916px; height: 120px; }
+      #urlrow .k-label { font-size: 30px; display: block; }
+      #url { position: absolute; left: 0; top: 54px; display: flex; align-items: center; gap: 22px; font-family: var(--k-mono); font-size: 46px; font-weight: 500; letter-spacing: -.03em; color: var(--k-accent); white-space: nowrap; }
+      #uline { position: absolute; left: 0; width: 560px; top: 114px; height: 3px; background: var(--k-accent); transform-origin: 0 50%; }
+      #url svg { width: 40px; height: 40px; fill: none; stroke: var(--k-accent); stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; opacity: 0; }
+      #divider { left: 1060px; top: 96px; width: 1px; height: 1104px; background: var(--k-hair); }
+
+      /* Log pane (window-local x 1060+) */
+      #lp { left: 0; top: 0; width: 2040px; height: 1200px; }
+      #lp .head { left: 1100px; top: 126px; width: 640px; display: flex; justify-content: space-between; align-items: baseline; }
+      #lp .head .k-h { font-size: 48px; }
+      #lp .head .k-label { font-size: 28px; }
+      .lr { position: absolute; left: 1100px; width: 640px; height: 132px; padding: 0 32px; display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+      .lr .m { display: flex; flex-direction: column; gap: 8px; }
+      .lr .m b { font-size: 40px; font-weight: 600; letter-spacing: -.03em; line-height: 1.1; }
+      .lr .m span { font-family: var(--k-mono); font-size: 28px; color: var(--k-muted); }
+      .lr .k-pill { position: relative; min-width: 172px; text-align: center; font-size: 30px; padding: 4px 14px; flex: none; }
+      .lr .k-pill .p2 { position: absolute; inset: 4px 0; opacity: 0; }
+      .lr .k-pill.dim { color: var(--k-muted); }
+      #r0 { top: 240px; } #r1 { top: 388px; } #r2 { top: 536px; } #r3 { top: 684px; }
+
+      /* Payoff: dark glass at the centre of the frame, outside the camera */
+      #nwrap { position: absolute; left: 510px; top: 445px; width: 900px; height: 190px; z-index: 5; opacity: 0; }
+      #ncard { position: absolute; inset: 0; width: 900px; height: 190px; padding: 31px 56px 31px 28px; gap: 32px; }
+      #ncard .sp { width: 128px; height: 128px; flex: none; }
+      #ncard b { font-size: 80px; letter-spacing: -.04em; }
+      #ncard b em { font-style: normal; color: var(--k-accent); }
+      #ncard small { font-size: 34px; margin-top: 6px; }
+      #nicon { position: absolute; left: 28px; top: 31px; --t: 128px; }
+
+      /* End card: the mark performed, then the command to run */
+      #end { position: absolute; inset: 0; z-index: 4; }
+      #endin { position: absolute; inset: 0; display: grid; place-items: center; }
+      #lock { display: flex; align-items: center; gap: 40px; margin-top: -90px; }
+      #mark { --t: 200px; opacity: 0; }
+      #word { font-size: 170px; font-weight: 600; letter-spacing: -.06em; color: var(--k-ink); clip-path: inset(-20% 100% -20% 0); }
+      #cta { position: absolute; left: 0; right: 0; top: 740px; display: flex; justify-content: center; }
+      #cta div { display: flex; align-items: center; font-family: var(--k-mono); font-size: 56px; font-weight: 500; letter-spacing: -.03em; padding: 26px 48px; border: 1px solid var(--k-ink-line); border-radius: var(--k-r-card); background: rgba(255, 255, 255, .03); }
+      #cta .pr { color: var(--k-accent); margin-right: 24px; }
+    </style>
+  </head>
+  <body>
+    <!-- LEN: data-duration below and the LEN constant in the script must match. -->
+    <div id="root" class="k-stage" data-composition-id="main" data-start="0" data-duration="10.4" data-fps="30" data-width="1920" data-height="1080">
+      <!-- ui-motion:sound (written by scripts/sound.mjs from the kCue marks: change the cues, then run it again) -->
+      <!-- /ui-motion:sound -->
+      <div id="hook">
+        <div id="tag" class="k-label"><b>$</b> shipyard</div>
+        <h1 class="k-title"><span class="w">Déployez</span> <span class="w">en</span><br /><span class="w"><em>secondes.</em><i class="k-caret" id="hcaret"></i></span></h1>
+      </div>
+
+      <div id="cam">
+        <div class="k-win" id="win">
+          <div class="k-bar"><i></i><i></i><i></i><em>shipyard.dev</em></div>
+
+          <div id="hist" class="abs"><div>shipyard 2.4.1 · acme/app</div><div>connecté · fra1, iad1, sin1</div></div>
+          <div id="cmd" class="abs"><span class="pr">$</span><span id="ct">ship deploy</span><span class="k-key" id="key" data-layout-allow-overlap>Entrée</span></div>
+
+          <div id="steps" class="abs">
+            <div class="st" id="s1" style="top:0"><span class="ic"><svg class="trk" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" /></svg><svg class="spin" viewBox="0 0 24 24"><path d="M12 3a9 9 0 0 1 9 9" /></svg><svg class="chk" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" /></svg></span><span>Construction</span><span class="v" id="v1">6,2 s</span><span class="pb"><i></i></span></div>
+            <div class="st" id="s2" style="top:112px"><span class="ic"><svg class="trk" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" /></svg><svg class="spin" viewBox="0 0 24 24"><path d="M12 3a9 9 0 0 1 9 9" /></svg><svg class="chk" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" /></svg></span><span>Tests</span><span class="v"><span id="tn">142</span> / 142</span><span class="pb"><i></i></span></div>
+            <div class="st" id="s3" style="top:224px"><span class="ic"><svg class="trk" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" /></svg><svg class="spin" viewBox="0 0 24 24"><path d="M12 3a9 9 0 0 1 9 9" /></svg><svg class="chk" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" /></svg></span><span>Région</span><span class="v" id="rg">fra1 · Paris</span><span class="pb"><i></i></span></div>
+          </div>
+
+          <div id="urlrow" class="abs"><span class="k-label">Aperçu</span>
+            <div id="url"><span id="urlt">app-7f3k.shipyard.dev</span><svg viewBox="0 0 24 24" id="uarr"><path d="M7 17 17 7M8 7h9v9" /></svg></div><div id="uline"></div></div>
+
+          <div id="divider" class="abs"></div>
+          <div id="lp" class="abs">
+            <div class="head abs"><span class="k-h">Déploiements</span><span class="k-label">production</span></div>
+            <div class="lr k-card" id="r0"><div class="m"><b>feat: paiement</b><span>a3f9c21 · à l'instant</span></div><span class="k-pill p-wait" id="pill"><span id="pb">en cours</span><span class="p2" id="pd">prêt</span></span></div>
+            <div class="lr k-card" id="r1"><div class="m"><b>fix: panier vide</b><span>9be07d4 · il y a 2 h</span></div><span class="k-pill p-new dim">prêt</span></div>
+            <div class="lr k-card" id="r2"><div class="m"><b>chore: deps</b><span>41c8e92 · il y a 5 h</span></div><span class="k-pill p-new dim">prêt</span></div>
+            <div class="lr k-card" id="r3"><div class="m"><b>feat: recherche</b><span>d27a6f0 · hier</span></div><span class="k-pill p-new dim">prêt</span></div>
+          </div>
+        </div>
+      </div>
+
+      <div id="nwrap" data-layout-allow-overlap>
+        <div id="ncard" class="k-notif" data-layout-allow-overlap><span class="sp"></span>
+          <div><b>Déployé en <em id="n14">14 s</em></b><small>app-7f3k.shipyard.dev · fra1</small></div></div>
+        <span id="nicon" class="k-tile" data-icon="check"></span>
+      </div>
+
+      <div id="end">
+        <div id="endin"><div id="lock"><span class="k-tile" id="mark"><svg viewBox="0 0 24 24"><path d="M5 7l5 5-5 5M12 18h7" /></svg></span><span id="word">shipyard</span></div>
+        <div id="cta"><div><span class="pr">$</span><span id="ctt">npx shipyard init</span></div></div></div>
+      </div>
+    </div>
+    <script>
+      const BASE = 10.4, LEN = 10.4, NS_END = 2.0;   // the notification's scale at the end of its hold: 900 px × 2 = 1800 ≤ 1920 − 2 × 43; hero line 80 × 2 = 160 px
+      const W = 1920, H = 1080, CX = W / 2, CY = H / 2;
+      const aim = (fx, fy, s, sx = CX, sy = CY) => ({ scale: s, x: sx - CX - s * (fx - CX), y: sy - CY - s * (fy - CY) });
+      const big = (c, k) => ({ ...c, scale: c.scale * k, x: c.x * k, y: c.y * k });
+
+      document.querySelectorAll("[data-icon]").forEach((el) => (el.innerHTML = icon(el.dataset.icon)));
+      document.querySelectorAll("#win :is(span, b, small, i, div)").forEach((e) => e.setAttribute("data-layout-allow-occlusion", ""));
+
+      // Shots, in set coordinates (the window sits at (120, 70)); every edge falls in a gap between blocks
+      const SHOT = {
+        prompt: aim(560, 330, 2.3),     // the command being typed
+        steps: aim(650, 600, 1.8),      // the three steps
+        wide: aim(960, 540, 1.0),       // the whole window: terminal and log
+        url: aim(640, 760, 1.7),        // the preview link
+        row: aim(1600, 340, 2.0),       // the new deployment in the log
+        notif: aim(960, 540, 0.8),      // the app falls back behind the notification
+      };
+
+      // Initial states, outside the timeline
+      const words = [...document.querySelectorAll("#hook .w")];
+      gsap.set(words, { opacity: 0.55, x: 40, filter: "blur(6px)" });
+      gsap.set("#tag", { opacity: 0.55 });
+      gsap.set("#hist", { opacity: 0.4 });   // context text: below 0.5 from the first frame, then the pane steps back further
+      gsap.set("#cam", SHOT.prompt);
+      gsap.set(["#key", "#urlrow", ".st"], { opacity: 0 });
+      gsap.set(".st .chk", { opacity: 0, scale: 0.6, transformOrigin: "50% 50%" });
+      gsap.set(".st .spin", { transformOrigin: "50% 50%" });
+gsap.set(["#uline", ".st .pb i"], { scaleX: 0 });
+      gsap.set(["#r1", "#r2", "#r3"], { y: -148, opacity: 0.4 });   // older deployments and the list title are context: below 0.5
+      gsap.set(".head", { opacity: 0.4 });
+      gsap.set("#r0", { opacity: 0, y: -16 });
+      gsap.set("#nwrap", { opacity: 0 });
+      gsap.set("#mark", { opacity: 0 });
+      gsap.set("#cta", { opacity: 0 });
+
+      const tl = gsap.timeline();
+      const arrive = "expo.out", cam = "power2.inOut", leave = "power3.in", linear = "none";
+      const camTo = (shot, t, dur, ease) => tl.to("#cam", { ...shot, duration: dur, ease }, t);
+
+      // 1. Hook (0-1.15): the line is there from frame 0 and sharpens; the block caret blinks; zoom through into the terminal
+      words.forEach((w, i) => tl.to(w, { opacity: 1, x: 0, filter: "blur(0px)", duration: 0.3, ease: arrive }, i * 0.05));
+      tl.to("#tag", { opacity: 1, duration: 0.3, ease: arrive }, 0);
+      const lw = document.querySelector("#hook .w:last-child").getBoundingClientRect();
+      const LW = [lw.left + lw.width / 2 - 40, lw.top + lw.height / 2];   // lead word centre (the words start 40 px to the right)
+      tl.to("#hook", { scale: 1.03, duration: 0.3, ease: linear }, 0.2);
+      // crash push on the lead word: the rest of the line steps back so no word is cut by the frame
+      tl.to("#hook", { ...aim(LW[0], LW[1], 1.4), duration: 0.22, ease: arrive }, 0.5);
+      tl.fromTo("#hook", { filter: "blur(0px)" }, { filter: "blur(5px)", duration: 0.08, ease: leave, immediateRender: false }, 0.5);
+      tl.to("#hook", { filter: "blur(0px)", duration: 0.14, ease: "power2.out" }, 0.58);
+      tl.to(["#hook .w:not(:last-child)", "#tag"], { opacity: 0.1, duration: 0.12, ease: kCurve.standard }, 0.5);
+      tl.to("#hook", { ...aim(LW[0], LW[1], 1.46), duration: 0.28, ease: linear }, 0.72);
+      kCue(tl, "whoosh", 0.5, { gain: 0.5 });
+      [0.45, 0.75].forEach((t, i) => tl.set("#hcaret", { opacity: i % 2 ? 1 : 0 }, t));
+      tl.to("#hook", { ...aim(LW[0], LW[1], 2.3), filter: "blur(14px)", duration: 0.15, ease: leave }, 1.0);
+      kCue(tl, "whoosh", 1.0);
+      tl.set("#hook", { opacity: 0 }, 1.15);
+      tl.set("#cam", { opacity: 1 }, 1.15);
+
+      // 2. The command, close (1.15-1.75): lands from a bigger, blurred frame; typed; Enter struck
+      tl.fromTo("#cam", { ...big(SHOT.prompt, 1.12), filter: "blur(10px)" }, { ...SHOT.prompt, filter: "blur(0px)", duration: 0.35, ease: arrive, immediateRender: false }, 1.15);
+      kType(tl, "#ct", 1.27, { cps: 0.035, caret: true, blur: 1.8 });
+      kBlurIn(tl, "#key", 1.5, { y: 0, dur: 0.25 });
+      camTo(big(SHOT.prompt, 1.015), 1.5, 0.32, linear);
+      tl.to("#key", { scale: 0.92, duration: 0.07, ease: "power2.out", yoyo: true, repeat: 1 }, 1.78);
+      tl.to("#key", { backgroundColor: kColor("accent"), borderColor: kColor("accent"), color: kColor("on-accent"), duration: 0.1, ease: kCurve.standard }, 1.78);
+      kCue(tl, "key", 1.78);
+      // the issued command steps back; the pane takes over
+      kDim(tl, "#hist", 1.45, { to: 0.14, dur: 0.2 });
+kDim(tl, "#cmd", 1.92, { to: 0.14, dur: 0.12 });
+
+      // 3. Steps (1.75-3.5): pan down to them; each runs, then ticks
+      camTo(SHOT.steps, 1.82, 0.4, cam);
+      const step = (id, t0, t1) => {
+        kBlurIn(tl, id, t0, { y: 8, dur: 0.3 });
+        tl.fromTo(`${id} .spin`, { rotation: 0 }, { rotation: 400, duration: t1 - t0, ease: linear, immediateRender: false }, t0);
+        tl.fromTo(`${id} .pb i`, { scaleX: 0 }, { scaleX: 1, duration: t1 - t0 - 0.04, ease: "power1.inOut", immediateRender: false }, t0 + 0.04);
+        tl.to(`${id} .spin`, { opacity: 0, duration: 0.08 }, t1);
+        tl.to(`${id} .chk`, { opacity: 1, scale: 1, duration: 0.2, ease: arrive }, t1);
+        kCue(tl, "tick", t1);
+      };
+      step("#s1", 1.86, 2.45);
+      step("#s2", 2.4, 3.0);
+      step("#s3", 2.95, 3.45);
+      kCount(tl, "#tn", 2.45, 0.55, { from: 12, ease: "power3.out" });
+      kType(tl, "#rg", 3.0, { cps: 0.03, caret: false, cue: false }); // no typing sound: it would cover the ticks at 3.0 and 3.45
+      camTo(big(SHOT.steps, 1.015), 2.22, 1.28, linear);
+
+      // 4. Reveal (3.55-4.05): zoom out to the whole window; the link types out; the new deployment lands on top of the log
+      camTo(SHOT.wide, 3.55, 0.35, arrive);
+      tl.fromTo("#cam", { filter: "blur(6px)" }, { filter: "blur(0px)", duration: 0.3, ease: "power2.out", immediateRender: false }, 3.55);
+      kCue(tl, "whoosh", 3.55, { gain: 0.6 });
+      kBlurIn(tl, "#urlrow", 3.57, { y: 8, dur: 0.3 });
+      kType(tl, "#urlt", 3.6, { cps: 0.012, caret: false, cue: 0.5 });
+      tl.to(["#r1", "#r2"], { y: 0, ...kSpring(0.4, 0) }, 3.8);
+      tl.to("#r3", { y: 0, ...kSpring(0.4, 0) }, 3.8);
+      tl.to("#r0", { opacity: 1, duration: 0.2, ease: kCurve.standard }, 3.85);
+      tl.to("#r0", { y: 0, ...kSpring(0.4, 0) }, 3.85);
+      
+      // 5. The link, engaged (4.25-4.95): the rest steps back, the link is underlined and opens
+      camTo(SHOT.url, 3.9, 0.45, arrive);
+      kDim(tl, ["#steps", "#lp"], 3.9, { to: 0.12, dur: 0.25 });
+      tl.to("#uline", { scaleX: 1, duration: 0.3, ease: arrive }, 4.4);
+      tl.to("#uarr", { opacity: 1, duration: 0.15, ease: kCurve.standard }, 4.5);
+      tl.fromTo("#uarr", { x: -10 }, { x: 0, duration: 0.25, ease: arrive, immediateRender: false }, 4.5);
+      kCue(tl, "pop", 4.5, { gain: 0.6 });
+      camTo(big(SHOT.url, 1.025), 4.35, 0.6, linear);
+
+      // 6. Crash zoom to the log (4.95-5.35): the new deployment turns ready
+      tl.to("#cam", { ...big(SHOT.row, 1.03), duration: 0.1, ease: leave }, 4.95);
+      tl.fromTo("#cam", { filter: "blur(0px)" }, { filter: "blur(10px)", duration: 0.1, ease: leave, immediateRender: false }, 4.95);
+      tl.to("#cam", { filter: "blur(0px)", duration: 0.1, ease: "power2.out" }, 5.05);
+      tl.to("#cam", { ...SHOT.row, duration: 0.3, ease: "power2.out" }, 5.05);
+      kCue(tl, "whoosh", 4.93, { gain: 0.8 });
+      tl.set("#lp", { opacity: 1 }, 5.0);
+            tl.to("#urlrow", { opacity: 0.12, duration: 0.1 }, 4.95);
+      tl.to("#r0", { borderColor: kColor("accent"), backgroundColor: kColor("accent-soft"), duration: 0.18, ease: kCurve.standard }, 5.45);
+      tl.to("#pill", { backgroundColor: kColor("ok-bg"), color: kColor("ok-ink"), borderColor: kColor("ok-line"), duration: 0.18, ease: kCurve.standard }, 5.45);
+      tl.to("#pb", { opacity: 0, duration: 0.1 }, 5.45);
+      tl.to("#pd", { opacity: 1, duration: 0.15 }, 5.49);
+      tl.to("#pill", { scale: 1.08, duration: 0.1, ease: "power2.out", yoyo: true, repeat: 1 }, 5.45);
+      kCue(tl, "pop", 5.45);
+      camTo(big(SHOT.row, 1.025), 5.35, 0.6, linear);
+
+      // 7. Payoff (5.95-7.95): the app falls back, the notification takes the centre
+      camTo(SHOT.notif, 5.95, 0.5, arrive);   // then x drifts by -40 px while the notification holds
+      tl.to("#cam", { opacity: 0.22, duration: 0.3, ease: kCurve.standard }, 5.95);
+      gsap.set("#nwrap", { scale: 2.5, y: 0, filter: "blur(10px)" });   // crash: in from past its frame, settles to the hold size
+      tl.to("#nwrap", { opacity: 1, duration: 0.08, ease: "none" }, 6);
+      tl.to("#nwrap", { scale: 1.9, duration: 0.3, ease: "power3.out" }, 6);
+      tl.to("#nwrap", { filter: "blur(0px)", duration: 0.25, ease: "power2.out" }, 6.02);
+      kCue(tl, "notify", 6.1);
+      kRoll(tl, "#n14", 6.08, { from: 9, spring: [0.5, 0] });
+      tl.to("#nwrap", { scale: NS_END, duration: 1.1, ease: linear }, 6.3);
+      camTo({ ...SHOT.notif, x: SHOT.notif.x - 30 }, 6.45, 0.95, linear);
+
+      // 8. End card (7.40-8.10): layers leave 3 frames apart; the check tile alone moves to the centre and becomes the mark
+      tl.to("#ncard", { y: -24, opacity: 0, duration: 0.22, ease: leave }, 7.4);
+      tl.to("#nwrap", { x: 358 * 1.5625, y: -45, scale: 1.5625, duration: 0.45, ease: cam }, 7.4);
+      [".lr", "#steps", "#urlrow", "#hist", "#cmd", ".head"].forEach((s, i) =>
+        tl.to(s, { y: 24, scale: 0.92, opacity: 0, duration: 0.22, ease: leave }, 7.42 + i * 0.05));
+      tl.to("#win > .k-bar", { opacity: 0, duration: 0.22, ease: leave }, 7.55);
+      tl.to("#win", { backgroundColor: kColor("surface", 0), borderColor: kColor("edge", 0), boxShadow: "0 0 0 1px " + kColor("edge", 0) + ", 0 50px 90px -40px " + kColor("ink", 0), duration: 0.25, ease: leave }, 7.55);
+      tl.to("#cam", { opacity: 0, duration: 0.25, ease: leave }, 7.65);
+      kCue(tl, "whoosh", 7.4, { gain: 0.6 });
+      tl.set("#nicon", { opacity: 0 }, 7.85);          // same size, same place: swapped for the mark
+      tl.set("#mark", { opacity: 1, scale: 1 }, 7.85);
+      tl.to("#mark", { scale: 1, duration: 0.35, ease: arrive }, 7.85);
+      kCue(tl, "pop", 7.85);
+      const wordW = document.getElementById("word").offsetWidth + 40;
+      gsap.set("#mark", { x: wordW / 2 });
+      tl.to("#mark", { x: 0, ...kSpring(0.45, 0) }, 8);
+      gsap.set("#word", { x: wordW / 2 });
+      tl.to("#word", { x: 0, ...kSpring(0.45, 0) }, 8);
+      tl.to("#word", { clipPath: "inset(-20% 0% -20% 0)", duration: 0.4, ease: kCurve.arrive }, 8);
+      kBlurIn(tl, "#cta", 8.25, { y: 12, dur: 0.3 });
+      kType(tl, "#ctt", 8.4, { cps: 0.03, caret: true });
+      tl.fromTo("#endin", { scale: 1 }, { scale: 1.08, duration: 2.45, ease: linear, immediateRender: false }, 7.95);   // to the last frame: the closing line needs 2 s on screen
+
+      const main = gsap.timeline({ paused: true }).add(tl.timeScale(BASE / LEN), 0);
+      window.__timelines = window.__timelines || {};
+      window.__timelines["main"] = main;
+    </script>
+  </body>
+</html>

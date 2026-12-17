@@ -1,0 +1,116 @@
+/* Look "night": a developer tool at night. Link it AFTER kit.css and BEFORE brand.css:
+     <link rel="stylesheet" href="assets/kit/kit.css"> <link rel="stylesheet" href="assets/kit/looks/night.css"> [brand.css]
+   Ground: near-black with a fine grain, a faint dot grid and ONE glow in the accent colour. Depth: 1 px light outlines at
+   low opacity, no soft shadows. Shapes: small radii (4-10 px), flat tiles with a line icon, chips with square-ish corners.
+   Type: Geist for titles and prose (white, one word in the accent, never a serif italic), JetBrains Mono (OFL) for code,
+   numbers, labels, chips. Accent: one neon (acid green by default); "done" and "selected" share it, amber = pending.
+   For accounts whose own art direction is a technical, dark one: CLIs, APIs, infra, observability, dev tools, security.
+   Run brand.py with --mode dark --grounds kit when recolouring (references/brand.md); sizes below are for 1080 like kit.css. */
+
+@font-face { font-family: "JetBrains Mono"; src: url("../fonts/jetbrains-mono-latin.woff2") format("woff2"); font-weight: 100 800; unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122, U+2190-2193, U+2212, U+2215, U+2713, U+2714, U+25CF, U+2500-259F, U+2800-28FF, U+FEFF, U+FFFD; }
+@font-face { font-family: "JetBrains Mono"; src: url("../fonts/jetbrains-mono-latin-ext.woff2") format("woff2"); font-weight: 100 800; unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+1E00-1EFF, U+20A0-20AB, U+20AD-20C4, U+2C60-2C7F, U+A720-A7FF; }
+
+:root {
+  /* text: near-white ink, greys that pass 4.5:1 on the panel colour */
+  --k-ink: #eef2ef; --k-ink-2: #c5ccc8; --k-muted: #929c97; --k-faint: #86908b;
+  --k-line: rgba(255, 255, 255, .10); --k-ghost: rgba(255, 255, 255, .08); --k-soft: #101413;
+  --k-accent: #b6ff3b; --k-accent-soft: rgba(182, 255, 59, .12); --k-accent-2: #d6ff8f;
+  --k-ok: #b6ff3b; --k-ok-bg: rgba(182, 255, 59, .12); --k-ok-ink: #b6ff3b; --k-ok-line: rgba(182, 255, 59, .38);
+  --k-wait-bg: rgba(255, 176, 46, .12); --k-wait-ink: #ffb02e;
+  --k-font: "Geist", system-ui, sans-serif; --k-mono: "JetBrains Mono", ui-monospace, monospace;
+  /* panels */
+  --k-surface: #0b0e0d; --k-bar-1: #0e1211; --k-bar-2: #0e1211; --k-hair: rgba(255, 255, 255, .12); --k-url: #929c97;
+  --k-ctl-line: rgba(255, 255, 255, .16); --k-off: #86908b; --k-col-head: #b3bcb7; --k-ink-line: rgba(255, 255, 255, .22);
+  --k-on-accent: #07090a; --k-btn-bg: var(--k-accent); --k-on-btn: var(--k-on-accent); --k-tip-bg: #161b19; --k-on-tip: var(--k-ink);
+  --k-disabled-bg: #1a201e; --k-disabled-ink: #8a948f; --k-tag-bg: rgba(255, 255, 255, .06); --k-tag-ink: var(--k-ink-2);
+  --k-shadow: 0, 0, 0; --k-glass: 12, 15, 14;
+  /* small radii: 10 · 8 · 6 · 6 · 6 · 4 */
+  --k-r-win: 10px; --k-r-card: 8px; --k-r-ctl: 6px; --k-r-sm: 6px; --k-r-btn: 6px; --k-r-tag: 4px;
+  /* title: Geist, white, the accent word in the same face (no serif, no italic) */
+  --k-em-font: var(--k-font); --k-em-style: normal; --k-em-weight: inherit; --k-em-track: inherit; --k-em-color: var(--k-accent);
+  --k-title-weight: 600; --k-title-track: -.05em;
+  --k-cream: #060808; --k-night: #060808; --k-night-em: var(--k-accent);
+  --k-ground-1: #0a0c0c; --k-ground-2: #050606; --k-glow: rgba(255, 255, 255, .0); --k-edge: rgba(255, 255, 255, .14);
+  --k-on-tile: var(--k-accent);
+  /* depth = outlines. rest: a 1 px rim; raise: a brighter rim; float: a rim and a black drop to separate from the ground */
+  --k-sh-rest: 0 0 0 1px rgba(255, 255, 255, .07);
+  --k-sh-raise: 0 0 0 1px rgba(255, 255, 255, .20);
+  --k-sh-float: 0 0 0 1px rgba(255, 255, 255, .06), 0 50px 90px -40px #000;
+}
+
+/* Ground: near-black, one accent glow top-right, a faint dot grid, a fine grain over everything (above the content, never over text legibly) */
+.k-stage { color: var(--k-ink); font-family: var(--k-font);
+  background: radial-gradient(60% 55% at 74% -8%, color-mix(in srgb, var(--k-accent) 15%, transparent), transparent 72%), linear-gradient(180deg, var(--s1, #0a0c0c), var(--s2, #050606)); }
+.k-stage::before { content: ""; position: absolute; inset: 0; z-index: 0; pointer-events: none; opacity: .5;
+  background: radial-gradient(rgba(255, 255, 255, .16) 1px, transparent 1.4px) 0 0 / 48px 48px;
+  -webkit-mask-image: radial-gradient(70% 70% at 74% 0%, #000, transparent 85%); mask-image: radial-gradient(70% 70% at 74% 0%, #000, transparent 85%); }
+.k-stage::after { content: ""; position: absolute; inset: 0; z-index: 90; pointer-events: none; opacity: .09;
+  background: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='256' height='256'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 1.6 -.55'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>"); }
+.g-blue, .g-indigo, .g-violet, .g-green, .g-teal, .g-orange, .g-pink, .g-amber, .g-brand { --s1: #0a0c0c; --s2: #050606; }
+
+/* Window = a terminal panel: flat, 1 px rim, a plain bar with hollow dots and a mono title */
+.k-win { background: var(--k-surface); border: 1px solid var(--k-edge); box-shadow: var(--k-sh-float); }
+.k-bar { background: var(--k-bar-1); border-bottom: 1px solid var(--k-hair); }
+.k-bar i, .k-bar i:nth-child(n) { background: transparent; box-shadow: inset 0 0 0 1px var(--k-ctl-line); }
+.k-bar em { font-family: var(--k-mono); font-weight: 500; letter-spacing: -.01em; color: var(--k-url); background: transparent; border: 0; padding: 4px 0; }
+
+/* Icon tile: no gloss, no gradient. A hollow square with a 1 px accent rim and a line icon in the accent */
+.k-tile { background: color-mix(in srgb, var(--k-accent) 8%, transparent); border-radius: calc(var(--t) * .16);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--k-accent) 38%, transparent); }
+.k-tile::before { display: none; }
+.k-tile svg { stroke: var(--k-accent); stroke-width: 1.8; }   /* not --k-on-tile: brand.py writes a dark ink there */
+.k-tile[class*="t-"] { --c1: transparent; --c2: transparent; }
+
+/* Glass notification: dark glass, light 1 px rim, a hairline highlight on top, no shadow */
+.k-notif { border: 1px solid rgba(255, 255, 255, .20); border-radius: var(--k-r-card); background: rgba(var(--k-glass), .74);
+  -webkit-backdrop-filter: blur(20px) saturate(140%); backdrop-filter: blur(20px) saturate(140%);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .16); }
+.k-notif b { letter-spacing: -.03em; }
+.k-notif small { font-family: var(--k-mono); font-size: 26px; letter-spacing: -.01em; }
+
+/* Parts: mono for labels, chips, numbers; square-ish corners; the primary button is solid accent with dark text */
+.k-ln { background: var(--k-ghost); border-radius: 3px; } .k-ln.ink { background: var(--k-ink-line); }
+.k-btn { font-family: var(--k-mono); font-weight: 600; letter-spacing: -.02em; box-shadow: none; }
+.k-btn.off { border: 1px solid var(--k-hair); }
+.k-card { border: 1px solid var(--k-line); }
+.k-pill { font-family: var(--k-mono); font-weight: 500; letter-spacing: -.02em; padding: 3px 14px; border: 1px solid transparent; }
+.p-ok { border-color: var(--k-ok-line); } .p-wait { border-color: color-mix(in srgb, var(--k-wait-ink) 38%, transparent); } .p-new { border-color: var(--k-hair); }
+.k-h { font-weight: 600; letter-spacing: -.04em; }
+.k-label { font-family: var(--k-mono); font-weight: 500; letter-spacing: .06em; text-transform: uppercase; color: var(--k-faint); }
+.k-num, .k-kpi, .k-delta { font-family: var(--k-mono); font-variant-numeric: tabular-nums; }
+.k-kpi { font-weight: 600; letter-spacing: -.05em; }
+.k-delta { font-weight: 600; letter-spacing: -.02em; border: 1px solid var(--k-ok-line); }
+.k-title { letter-spacing: var(--k-title-track); line-height: .98; }
+.k-title em { font-style: var(--k-em-style); }
+.k-night, .k-cream { background: var(--k-night); color: var(--k-ink); } .k-cream .k-title, .k-night .k-title { color: var(--k-ink); }
+.k-night .k-title em, .k-cream .k-title em { color: var(--k-em-color); }
+
+/* Cursor: white arrow with a dark outline (a light pointer on a dark panel); the click ring is the accent */
+.k-cursor { filter: drop-shadow(0 2px 6px rgba(0, 0, 0, .6)); }
+.k-cursor path { fill: #fff; stroke: #07090a; stroke-width: 1.4; }
+.k-ring { border-width: 2px; border-radius: 50%; }
+
+/* Calendar, slots, board, form, data: outlines, mono figures, no tinted fills except the accent at .12 */
+.k-week b, .k-days i, .k-slot, .k-col h5, .k-tag, .k-ev small { font-family: var(--k-mono); }
+.k-days i { font-weight: 500; } .k-days i.sel { border-radius: var(--k-r-sm); }
+.k-slot { font-weight: 500; border-radius: var(--k-r-ctl); }
+.k-slot.sel { background: var(--k-accent-soft); border-color: var(--k-accent); color: var(--k-accent); }
+.k-slot.full { background: transparent; }
+.k-col { background: var(--k-soft); border: 1px solid var(--k-line); border-radius: var(--k-r-card); }
+.k-ev { background: var(--k-surface); border: 1px solid var(--k-line); box-shadow: none; border-radius: var(--k-r-sm); }
+.k-ev.new { background: var(--k-accent-soft); border-color: var(--k-accent); color: var(--k-ink); box-shadow: none; }
+.k-ev.new small { color: var(--k-ink-2); opacity: 1; }
+.k-ev.lift { box-shadow: var(--k-sh-raise); }
+.k-tag { font-weight: 600; letter-spacing: -.01em; border: 1px solid var(--k-hair); }
+.k-tag.ok { border-color: var(--k-ok-line); } .k-tag.wait { border-color: color-mix(in srgb, var(--k-wait-ink) 38%, transparent); }
+.k-field > span { font-family: var(--k-mono); font-weight: 500; letter-spacing: .02em; }
+.k-field > div { font-family: var(--k-mono); font-weight: 500; background: transparent; }
+.k-field.focus > div { box-shadow: 0 0 0 1px var(--k-accent); }
+.k-caret { width: .55em; height: 1.15em; margin-left: 3px; border-radius: 0; vertical-align: -0.2em; }   /* a block caret, as in a terminal */
+.k-chart .grid { stroke: var(--k-line); stroke-width: 1; } .k-chart .line { stroke-width: 3; } .k-chart .pt { stroke-width: 3; }
+.k-tip { font-family: var(--k-mono); font-weight: 500; border: 1px solid var(--k-ink-line); box-shadow: none; }
+
+/* Look-only part: a keycap (mono, 1 px rim, a thicker lower edge); .press = struck (accent fill, dark label) */
+.k-key { display: inline-flex; align-items: center; gap: .4em; font-family: var(--k-mono); font-weight: 500; letter-spacing: -.02em; color: var(--k-ink-2);
+  padding: .12em .6em .16em; border-radius: var(--k-r-ctl); border: 1px solid var(--k-ink-line); border-bottom-width: 3px; background: rgba(255, 255, 255, .04); }
+.k-key.press { background: var(--k-accent); border-color: var(--k-accent); color: var(--k-on-accent); }

@@ -24,7 +24,7 @@ https://infoprodia.com/mcp
 
 | | |
 |---|---|
-| **268 step-by-step methods** | AI video (Seedance 2, Kling, Veo 3, Higgsfield), ads, UGC, real estate films, music videos, 3D websites, landing pages, iOS and Android apps, games, Claude skills, custom GPTs, business |
+| **170+ step-by-step methods** | AI video (Seedance 2, Kling, Veo 3, Higgsfield), ads, UGC, real estate films, music videos, 3D websites, landing pages, iOS and Android apps, games, Claude skills, custom GPTs, business |
 | **20+ Claude skills** | Short factory (one sentence to a finished 9:16 MP4), ui-motion (app and product films with sound), motion design in 12 styles, video editing, website recreation, hooks, captions, carousels, thumbnails… |
 | **209 prompt codes** | Lighting, camera, style and format codes for image and video prompts |
 | **Tested prompt library** | Hundreds of image and video prompts that already work, searchable by your AI |
@@ -32,6 +32,10 @@ https://infoprodia.com/mcp
 | **New methods every month** | They land in your AI automatically, nothing to reinstall |
 
 The methods come from an AI filmmaker selected and awarded at international AI film festivals, whose AI shorts (with his community) passed 100 million views.
+
+## Free Claude skill: ui-motion-lite
+
+[`skills/ui-motion-lite`](skills/ui-motion-lite) is a free Claude skill from Infoprodia: motion design films for apps and products (SaaS launch, app demo, animated UI card) in 2 looks, night (16:9) and pop (9:16), with sound effects. Your AI writes the film in HTML and renders it to MP4, no video generator needed. Copy the folder into your skills and ask *"Make an app demo film for my SaaS in the pop style"*.
 
 ## How it works
 
