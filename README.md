@@ -89,6 +89,7 @@ Full guide with screenshots: [infoprodia.com/welcome](https://infoprodia.com/wel
 | Tool | What it does |
 |---|---|
 | `my_plan` | What your plan (free or full) lets you create, with examples |
+| `save_brand` | Saves your brand once (name, colors, fonts, tone, logo, audience) so every creation uses it |
 | `start_project` | Start any creation from a vague idea: best method, prompt structures, skills, templates, tested prompts |
 | `search_methods` / `list_methods` / `get_method` | Find and open a method |
 | `prompt_codes` | Image and text prompt codes |
