@@ -118,4 +118,4 @@ Get access at **[infoprodia.com](https://infoprodia.com)**. Sign-in is by email 
 
 ---
 
-© 2026 Infoprodia. All rights reserved. Contact: contact@karimchisu.com
+© 2026 Infoprodia. All rights reserved. Contact: contact@infoprodia.com
