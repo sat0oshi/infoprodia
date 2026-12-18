@@ -91,12 +91,19 @@ Full guide with screenshots: [infoprodia.com/welcome](https://infoprodia.com/wel
 | `my_plan` | What your plan (free or full) lets you create, with examples |
 | `save_brand` | Saves your brand once (name, colors, fonts, tone, logo, audience) so every creation uses it |
 | `start_project` | Start any creation from a vague idea: best method, prompt structures, skills, templates, tested prompts |
+| `save_project` / `resume_project` / `list_projects` | Your projects follow you: start in Claude, continue in ChatGPT or Cursor where you stopped |
+| `choose_model` | Up-to-date guide to AI video models (Seedance 2.5, Kling 4.5, Veo 3.1, Muse Video 2, HappyWan...) to pick the right one for each shot |
+| `convert_prompt` | Rewrite a video prompt from one model to another (longer takes, cheaper credits) |
+| `analyze_reference` | Same style as a video, ad, site or track you love, rebuilt for your product |
+| `expand_campaign` | One validated creation becomes a full campaign: vertical cuts, hooks, landing page, posts, emails |
 | `search_methods` / `list_methods` / `get_method` | Find and open a method |
 | `prompt_codes` | Image and text prompt codes |
 | `prompt_library` | Tested image and video prompts |
 | `get_skill` | Install or follow a Claude skill |
 | `get_template` | Download a complete website template |
 | `get_file` | Download a file attached to a method |
+
+Slash commands (in apps that show MCP prompts): `ad`, `ugc`, `site`, `launch-pack`, `copy-style`, `resume`.
 
 ## Pricing
 
