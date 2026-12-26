@@ -122,6 +122,16 @@ A 4-6 s card for a website: pastel ground, a large cropped window framed with `p
 
 ## 8. Sound
 
+<!-- media -->
+> **Sounds, images, clips: free first.**
+> - **Sounds**: 21 effects come with the HyperFrames CLI (Pixabay licence); pass other picks with `--sfx-dir`. More choice: the user's own pack if they have one, the `sound-bank` skill (508 sounds, 320 in the public domain), or `git clone --depth 1 https://github.com/wyzowl/sfx-kit` (320 sounds, CC0).
+> - **Images and clips**: the generator the user already has, whatever it is. None: Google Flow (free images every day), then ChatGPT. Higgsfield or another paid tool only if it is connected or asked for, with the total cost announced first.
+> - **No generator**: the interface is built in code, no image is needed. Never block the video for that.
+> - Step by step, limits and licences: [references/free-media.md](references/free-media.md) (or the `free-media` skill).
+<!-- /media -->
+
+To use other sounds: one folder, one file per kind, named by its kind (`click.ogg`, `click-2.ogg`, `whoosh.ogg`…), passed with `--sfx-dir`. With `sound-bank`: `find.py --take free/interface/click-mouse-medium.ogg=click --to sounds`.
+
 A film over ~15 s that tells something has a music bed and an effect on each visible action; a short film for sound-on gets the effects, and the bed too when the person has one or a licensed source exists (`references/sound.md`); a site card or a muted feed loop stays silent, but still carries its cues. Mark each cause where it shows: `kCue(tl, "click", t)` in `click()`, `"notify"` when the notification is readable, `"whoosh"` on a scene change or a fast large move, `"pop"` on a badge or number landing (`kType` and `kWrite` mark their own typing). One sound per cause, at most 4 struck sounds in any second. Then `node scripts/sound.mjs <project> [--music bed.mp3]`, before `hyperframes check` and again after any change to the motion, writes the clips, timed so each attack lands one frame after its picture, each kind at its level and the music's downbeat on the payoff. Never place a clip by hand, never write music or tones in code. **Read `references/sound.md` before adding sound:** the kinds, the levels, music, and the checks.
 
 ## 9. Render and measure (required)
