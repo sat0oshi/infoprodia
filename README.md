@@ -40,10 +40,13 @@ See the video edits, live sites and films on [infoprodia.com](https://infoprodia
 
 <p align="center">
   <img src="assets/demo-villa.jpg" alt="Villa website" width="49%"> <img src="assets/demo-goldeneye.jpg" alt="Luxury real estate website" width="49%">
-  <img src="assets/demo-samara.jpg" alt="Jewelry store website" width="49%"> <img src="assets/demo-golem.jpg" alt="3D browser game" width="49%">
+  <img src="assets/demo-samara.jpg" alt="Jewelry store website" width="49%"> <a href="https://infoprodia.com/#edit"><img src="assets/edit-kinetic.webp" alt="Raw footage edited in the kinetic-edit style, with animated text and dark cinema images" width="49%"></a>
 </p>
 <p align="center">
-  <img src="assets/motion-styles.jpg" alt="12 motion design styles made in code" width="480">
+  <a href="https://infoprodia.com/#edit"><img src="assets/short-motion-captions.webp" alt="Vertical short with motion captions" width="28%"></a> <img src="assets/motion-styles.jpg" alt="12 motion design styles made in code" width="39.8%"> <a href="https://infoprodia.com/#edit"><img src="assets/short-signature-edit.webp" alt="Vertical short in the signature-edit style" width="28%"></a>
+</p>
+<p align="center">
+  <sub>Demo edits made from public videos: <a href="https://www.youtube.com/watch?v=aRVv5NLVRwE">Alex Hormozi</a> (<code>kinetic-edit</code>), <a href="https://www.youtube.com/watch?v=YTPEgJGp0HY">GaryVee</a> (<code>motion-captions</code>) and <a href="https://www.youtube.com/watch?v=oapvt-AaFpc">Iman Gadzhi</a> (<code>signature-edit</code>), YouTube. Not affiliated with Infoprodia.</sub>
 </p>
 
 ## What's inside
