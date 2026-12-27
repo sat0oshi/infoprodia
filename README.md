@@ -1,6 +1,6 @@
 <!-- mcp-name: io.github.sat0oshi/infoprodia -->
 <p align="center">
-  <a href="https://infoprodia.com"><img src="assets/banner.png" alt="Infoprodia turns your AI into a video editor, a motion designer, a web designer, an app developer, an ad maker or a game developer" width="100%"></a>
+  <a href="https://infoprodia.com"><img src="assets/banner.png" alt="Infoprodia turns your AI into a video editor, a motion designer or a web designer" width="100%"></a>
 </p>
 
 <p align="center">
@@ -12,9 +12,9 @@
 
 # Infoprodia
 
-**Infoprodia turns your AI into a video editor, a motion designer, a web designer, an app developer, an ad maker or a game developer.**
+**Infoprodia turns your AI into a video editor, a motion designer or a web designer.**
 
-It's an MCP connector you add to Claude or ChatGPT in 2 minutes. It gives your AI tested step-by-step methods, so you get a finished project instead of advice.
+Send your footage or describe your idea. Claude or ChatGPT gives you back an edited video, an animated film or a website. Infoprodia is the MCP connector that gives it the method. You add it in 2 minutes.
 
 ```
 https://infoprodia.com/mcp
@@ -30,11 +30,10 @@ https://infoprodia.com/mcp
 | You write | You get | Extra tool |
 |---|---|---|
 | *Edit my raw footage in this style* | The cut, the text word by word on your voice, images, sound effects, a finished MP4 | None |
-| *Build me a landing page for my studio* | The text, the full code, a mobile version, the steps to put it online | None |
 | *Make me a short animated film to launch my app* | The story, the screens animated in code, the sound, a finished MP4 | None, but your AI must be able to run code (Claude Code for example) |
-| *Make me a video to show my villa* | The shot order, the camera moves, the prompts, the editing plan | A video generator such as Seedance or Kling, paid separately |
+| *Build me a landing page for my studio* | The text, the full code, a mobile version, the steps to put it online | None |
 
-It also covers iOS and Android apps up to the stores, ads and UGC, music videos, games and AI images.
+**Bonus, included:** iOS and Android apps up to the stores, AI video (with a generator such as Seedance or Kling, paid separately), ads and UGC, music videos, games and AI images.
 
 See the video edits, live sites and films on [infoprodia.com](https://infoprodia.com).
 
@@ -53,7 +52,7 @@ See the video edits, live sites and films on [infoprodia.com](https://infoprodia
 
 | | |
 |---|---|
-| **268 step-by-step methods** | AI video, images, ads, motion design, editing, music, websites, mobile apps, games, real estate, custom GPTs and agents, finding clients, business |
+| **268 step-by-step methods** | Editing, motion design, websites, mobile apps, AI video, images, ads, music, games, real estate, custom GPTs and agents, finding clients, business |
 | **25 Claude skills** | Video editing, motion design, short videos, website recreation, sound effects, writing for social media ([full list](#the-25-skills)) |
 | **Video model guide** | Seedance 2.5, Kling 4.5, Veo 3.1, Muse Video 2, HappyWan, FLUX 3.1 Video, MiniMax H3 and more: limits, prices, how to prompt them. Ranked by Higgsfield Arena blind votes |
 | **209 prompt codes** | Lighting, camera, style and format codes for images, plus codes for ChatGPT and Claude |
