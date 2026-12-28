@@ -53,23 +53,23 @@ See the video edits, live sites and films on [infoprodia.com](https://infoprodia
 | | |
 |---|---|
 | **268 step-by-step methods** | Editing, motion design, websites, mobile apps, AI video, images, ads, music, games, real estate, custom GPTs and agents, finding clients, business |
-| **25 Claude skills** | Video editing, motion design, short videos, website recreation, sound effects, writing for social media ([full list](#the-25-skills)) |
+| **26 Claude skills** | Video editing, motion design, short videos, 3D websites, sound effects, writing for social media ([full list](#the-26-skills)) |
 | **Video model guide** | Seedance 2.5, Kling 4.5, Veo 3.1, Muse Video 2, HappyWan, FLUX 3.1 Video, MiniMax H3 and more: limits, prices, how to prompt them. Ranked by Higgsfield Arena blind votes |
 | **209 prompt codes** | Lighting, camera, style and format codes for images, plus codes for ChatGPT and Claude |
 | **Tested prompt library** | Image and video prompts with example results, searched by your AI |
-| **6 website templates** | Complete animated sites your AI adapts to your brand |
+| **7 website templates** | Complete 3D and scroll-driven sites your AI adapts to your brand. It can read every source file |
 | **Memory** | Your brand, characters, products, projects and own workflows, shared between Claude, ChatGPT and every AI you connect |
 
 New methods land in your AI automatically, with nothing to reinstall. They come from a festival-awarded AI filmmaker and were tested on real projects.
 
-### The 25 skills
+### The 26 skills
 
 | | |
 |---|---|
 | **Edit your footage** | `kinetic-edit` (text on your voice, dark cinema images), `orange-edit` (white and orange, big bold titles), `signature-edit` (black, gold, fuchsia), `vintage-doc` (sepia documentary), `motion-captions` (animated captions and B-roll), `minimal-motion` (voice-over to black and white shapes) |
 | **Create a video** | `motion-design` (12 styles), `ui-motion` (app and product films), `ui-motion-lite` (free), `short-factory` (one sentence to a finished 9:16 short) |
 | **Sounds and images** | `sound-bank` (508 sound effects), `free-media` (where to get images, clips, sounds and voices, free first), `image-prompt-crafter`, `thumbnail-concepts` |
-| **Websites** | `site-recreate` (rebuild a site you love for your own project) |
+| **Websites** | `immersive-site` (from an idea to a live link: 3D made in Blender, scroll film, phone version, hosting on your own account), `site-recreate` (rebuild a site you love for your own project) |
 | **Content** | `hook-rewriter`, `headline-generator`, `caption-writer`, `carousel-from-post`, `thread-builder`, `blog-to-social`, `long-to-short`, `topic-research`, `competitor-content-audit`, `voice-consistency-check` |
 
 ## Install
