@@ -39,7 +39,7 @@ See the video edits, live sites and films on [infoprodia.com](https://infoprodia
 
 <p align="center">
   <img src="assets/demo-villa-solara.jpg" alt="Villa Solara, luxury villa website" width="49%"> <img src="assets/demo-goldeneye.jpg" alt="Luxury real estate website" width="49%">
-  <img src="assets/demo-samara.jpg" alt="Jewelry store website" width="49%"> <a href="https://infoprodia.com/#edit"><img src="assets/edit-kinetic.webp" alt="Raw footage edited in the kinetic-edit style, with animated text and dark cinema images" width="49%"></a>
+  <img src="assets/demo-karim-samara.jpg" alt="Jewelry store website" width="49%"> <a href="https://infoprodia.com/#edit"><img src="assets/edit-kinetic.webp" alt="Raw footage edited in the kinetic-edit style, with animated text and dark cinema images" width="49%"></a>
 </p>
 <p align="center">
   <a href="https://infoprodia.com/#edit"><img src="assets/short-motion-captions.webp" alt="Vertical short with motion captions" width="28%"></a> <img src="assets/motion-styles.jpg" alt="12 motion design styles made in code" width="39.8%"> <a href="https://infoprodia.com/#edit"><img src="assets/short-signature-edit.webp" alt="Vertical short in the signature-edit style" width="28%"></a>
