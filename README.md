@@ -38,7 +38,7 @@ https://infoprodia.com/mcp
 See the video edits, live sites and films on [infoprodia.com](https://infoprodia.com).
 
 <p align="center">
-  <img src="assets/demo-villa.jpg" alt="Villa website" width="49%"> <img src="assets/demo-goldeneye.jpg" alt="Luxury real estate website" width="49%">
+  <img src="assets/demo-villa-solara.jpg" alt="Villa Solara, luxury villa website" width="49%"> <img src="assets/demo-goldeneye.jpg" alt="Luxury real estate website" width="49%">
   <img src="assets/demo-samara.jpg" alt="Jewelry store website" width="49%"> <a href="https://infoprodia.com/#edit"><img src="assets/edit-kinetic.webp" alt="Raw footage edited in the kinetic-edit style, with animated text and dark cinema images" width="49%"></a>
 </p>
 <p align="center">
